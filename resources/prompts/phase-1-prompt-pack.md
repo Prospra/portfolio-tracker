@@ -1,5 +1,31 @@
 # Phase 1 Prompt Pack
 
+## Current Repo Status
+
+### Done In Codebase
+- Master Prompt: completed as an initial Phase 1 foundation
+- Breakdown Prompt 1: App Foundation And Folder Structure
+- Breakdown Prompt 2: Frontend Domain Layer
+- Breakdown Prompt 3: Import Workflow
+  - status: partially done
+  - implemented: CSV/XLSX upload, auto-detected mapping, validation preview, local commit
+  - still needed: editable mapping, row correction, merge/dedupe controls, import history
+- Breakdown Prompt 4: Manual Onboarding Workflow
+  - status: mostly done for Phase 1 starter scope
+  - implemented: real form, validation, persistence, multi-asset support through shared domain entities
+  - still needed: richer asset-specific conditional fields and edit flows
+- Breakdown Prompt 5: Design System
+- Breakdown Prompt 6: Dashboard Foundation
+- Breakdown Prompt 7: Holdings Foundation
+- Breakdown Prompt 8: Local Persistence And Backend Migration Plan
+
+### Still To Do In Phase 1
+- Import workflow hardening and correction UX
+- Holdings edit/update/delete flows
+- Asset-specific onboarding field expansion
+- Preferences/settings flow for owner label, base assumptions, and import defaults
+- Stronger test coverage for services and critical user workflows
+
 ## Phase 1 Goal
 Build a real local-first portfolio tracker foundation that:
 - works with imported Excel/CSV data
@@ -132,6 +158,8 @@ Output requirements:
 ---
 
 ## Breakdown Prompt 1: App Foundation And Folder Structure
+Status: Done in repo
+
 ```md
 Act as a Senior Frontend Architect.
 
@@ -165,6 +193,8 @@ Your task:
 ```
 
 ## Breakdown Prompt 2: Frontend Domain Layer
+Status: Done in repo
+
 ```md
 Act as a Senior Software Architect.
 
@@ -193,6 +223,19 @@ Your task:
 ```
 
 ## Breakdown Prompt 3: Import Workflow
+Status: Partially done in repo
+Implemented now:
+- CSV/XLSX intake
+- auto-detected mapping
+- validation preview
+- local commit into the repository
+
+Still needed:
+- user-editable mapping
+- per-row corrections before commit
+- duplicate detection / merge controls
+- import session history and replacement rules
+
 ```md
 Act as a Senior Product Engineer.
 
@@ -220,6 +263,18 @@ Your task:
 ```
 
 ## Breakdown Prompt 4: Manual Onboarding Workflow
+Status: Mostly done in repo
+Implemented now:
+- real RHF + Zod form
+- same domain entities as import
+- local persistence via service/repository
+- broad asset-class support through shared fields
+
+Still needed:
+- deeper asset-specific field sets
+- onboarding edit flow
+- stronger field guidance by asset type
+
 ```md
 Act as a Senior Product Designer and Frontend Architect.
 
@@ -246,6 +301,8 @@ Your task:
 ```
 
 ## Breakdown Prompt 5: Design System
+Status: Done in repo
+
 ```md
 Act as a Senior Product Designer.
 
@@ -267,6 +324,8 @@ Your task:
 ```
 
 ## Breakdown Prompt 6: Dashboard Foundation
+Status: Done in repo
+
 ```md
 Act as a Senior Frontend Architect and Financial UX Designer.
 
@@ -291,6 +350,13 @@ Your task:
 ```
 
 ## Breakdown Prompt 7: Holdings Foundation
+Status: Done in repo as starter scope
+Still needed:
+- row editing
+- delete/archive actions
+- advanced filters
+- transaction drill-down placeholders
+
 ```md
 Act as a Senior Frontend Architect.
 
@@ -312,6 +378,8 @@ Your task:
 ```
 
 ## Breakdown Prompt 8: Local Persistence And Backend Migration Plan
+Status: Done in repo
+
 ```md
 Act as a Senior Software Architect.
 
@@ -342,6 +410,122 @@ Your task:
 6. Manual onboarding workflow
 7. Dashboard foundation
 8. Holdings foundation
+
+## Next Recommended Prompt: Import Hardening And Reconciliation
+Status: Not previously in the starter pack. Added now because it is the strongest next Phase 1 sub-piece.
+
+```md
+Act as a Senior Product Engineer, Senior Frontend Architect, and Portfolio Data Workflow Designer.
+
+You are continuing Phase 1 of the premium portfolio tracker in the current repo.
+
+Read and follow `AGENTS.md` first.
+Do not just describe the solution. Implement the code.
+
+## Context
+The current Phase 1 foundation already exists:
+- Next.js App Router app
+- dark-first design system
+- typed domain models
+- localStorage-backed repository abstraction
+- dashboard, holdings, import, and onboarding screens
+- CSV/XLSX import preview with auto-detected mapping
+- manual onboarding flow
+
+The next Phase 1 sub-piece is to harden import into a real user workflow rather than a simple preview shell.
+
+## Mission
+Upgrade the import workflow so a real user can take a messy spreadsheet, correct issues safely, avoid accidental duplication, and commit clean holdings into the local portfolio.
+
+## What To Implement
+
+### 1. Editable column mapping
+- let the user review and change detected column mappings
+- support remapping of:
+  - asset name
+  - symbol
+  - asset class
+  - account
+  - currency
+  - quantity
+  - unit cost
+  - current price
+  - FX to INR
+  - notes
+- after remapping, regenerate preview rows using the updated mapping
+
+### 2. Row-level correction workflow
+- allow fixing invalid rows before commit
+- support correcting:
+  - asset class
+  - currency
+  - quantity
+  - unit cost
+  - current price
+  - FX to INR
+  - account name
+- keep validation feedback visible while editing
+- preserve import model vs domain model separation
+
+### 3. Duplicate detection and merge strategy
+- detect potential duplicates against existing local assets/holdings
+- surface matches clearly in the preview
+- support at least these commit choices:
+  - create new asset + holding
+  - attach new holding to existing asset
+  - skip row
+- avoid silent duplication
+
+### 4. Import session summary
+- show totals for:
+  - rows parsed
+  - valid rows
+  - corrected rows
+  - duplicate candidates
+  - rows to skip
+  - rows to import
+- show what will happen before commit
+
+### 5. Import history foundation
+- persist a lightweight import session history locally
+- store:
+  - file name
+  - imported timestamp
+  - imported row count
+  - skipped row count
+  - warnings count
+- keep this behind the same persistence/repository architecture
+- make it easy to migrate to backend APIs later
+
+### 6. UX expectations
+- keep the import flow serious and high-trust
+- make destructive or risky choices explicit
+- add loading, empty, and error states
+- keep the UI maintainable and modular
+
+## Non-Negotiables
+- do not couple import UI directly to localStorage
+- do not collapse import rows, domain entities, and view models into one type
+- do not silently create duplicates
+- do not hide validation assumptions from the user
+- do not rewrite the existing architecture unnecessarily
+
+## Technical Expectations
+- preserve current service/repository boundaries
+- extend import models where needed
+- create view models for import reconciliation UI if useful
+- keep calculators and normalization logic framework-independent
+- add tests for duplicate detection / import mapping / row correction logic
+
+## Output Expectations
+Actually modify the codebase.
+
+At the end:
+1. summarize what changed
+2. list key files created/updated
+3. note assumptions
+4. note what should come after this sub-piece in Phase 1
+```
 
 ## Phase 1 Acceptance Criteria
 - project boots with modern library setup

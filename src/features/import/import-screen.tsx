@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { FileSpreadsheet, Upload } from "lucide-react";
+import { Download, FileSpreadsheet, Upload } from "lucide-react";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/layout/empty-state";
@@ -61,9 +61,17 @@ export function ImportScreen() {
         title="Import Holdings"
         description="Upload CSV or Excel workbooks, inspect the detected mapping, and commit validated rows into the local portfolio repository."
         actions={
-          <Button asChild variant="outline">
-            <Link href="/onboarding">Prefer manual entry?</Link>
-          </Button>
+          <>
+            <Button asChild variant="outline">
+              <a href="/downloads/phase-1-import-template.csv" download>
+                <Download className="h-4 w-4" />
+                Download template
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/onboarding">Prefer manual entry?</Link>
+            </Button>
+          </>
         }
       />
 
@@ -73,9 +81,23 @@ export function ImportScreen() {
           <CardTitle>Excel / CSV intake</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-surface-quiet/60 p-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="font-medium">Need a starting format?</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Download the sample template and align your import file to these headers before uploading.
+              </p>
+            </div>
+            <Button asChild>
+              <a href="/downloads/phase-1-import-template.csv" download>
+                <Download className="h-4 w-4" />
+                Download sample CSV
+              </a>
+            </Button>
+          </div>
           <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-primary/30 bg-surface-quiet/60 px-6 py-10 text-center transition-colors hover:border-primary/50">
             <Upload className="mb-3 h-8 w-8 text-primary" />
-              <span className="font-medium">Choose `.csv` or `.xlsx` file</span>
+            <span className="font-medium">Choose `.csv` or `.xlsx` file</span>
             <span className="mt-2 text-sm text-muted-foreground">
               Phase 1 auto-detects core columns and lets you preview normalization before commit.
             </span>
@@ -90,6 +112,14 @@ export function ImportScreen() {
             <div className="rounded-xl border border-border/70 bg-surface-quiet/60 p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Supported inputs</p>
               <p className="mt-2 text-sm">Headers like asset name, quantity, cost, current price, currency, and account.</p>
+              <a
+                href="/downloads/phase-1-import-template.csv"
+                download
+                className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                <Download className="h-4 w-4" />
+                Download sample template
+              </a>
             </div>
             <div className="rounded-xl border border-border/70 bg-surface-quiet/60 p-4">
               <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Normalization target</p>
@@ -109,6 +139,14 @@ export function ImportScreen() {
         <EmptyState
           title="No preview yet"
           description="Select a workbook to inspect rows, validation issues, and auto-detected column mapping."
+          action={
+            <Button asChild>
+              <a href="/downloads/phase-1-import-template.csv" download>
+                <Download className="h-4 w-4" />
+                Download sample CSV
+              </a>
+            </Button>
+          }
         />
       ) : null}
 

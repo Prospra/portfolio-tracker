@@ -1,0 +1,10 @@
+Asset Name,Symbol,Asset Class,Account,Currency,Quantity,Unit Cost,Current Price,FX to INR,Notes
+HDFC Bank,HDFCBANK,indian-stock,Zerodha,INR,42,1452.75,1698.4,1,Imported from broker export
+UTI Nifty 50 Index Fund,,indian-mutual-fund,MFU,INR,1850.347,18.42,23.08,1,SIP folio sample
+Nippon India ETF Nifty BeES,NIFTYBEES,indian-etf,Zerodha,INR,220,229.5,274.1,1,ETF allocation sleeve
+Vanguard Total Stock Market ETF,VTI,international-fund,IBKR,USD,18,221.1,274.75,83.4,US core equity exposure
+SEB Fixed Deposit,,fixed-deposit,SEB,SEK,1,185000,193000,8.01,Maturity 2027-09-30
+Sovereign Gold Bond,,gold,RBI SGB,INR,20,5450,7120,1,Gold allocation sample
+Bitcoin,BTC,crypto,Ledger,USD,0.38,49200,67450,83.4,Cold wallet sample
+Emergency Cash Buffer,,emergency-fund,Emergency fund,INR,1,850000,850000,1,Keep liquid and separate
+Bengaluru Apartment,,real-estate,Owned property,INR,1,14500000,16800000,1,Manual appraisal value
