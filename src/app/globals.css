@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 33% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 220 84% 63%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 195 85% 56%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 220 84% 63%;
+    --gain: 149 65% 48%;
+    --loss: 0 75% 59%;
+    --warning: 39 92% 56%;
+    --spotlight: 217 91% 60%;
+    --surface: 220 23% 96%;
+    --surface-elevated: 0 0% 100%;
+    --surface-quiet: 220 23% 94%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 149 65% 48%;
+    --chart-3: 39 92% 56%;
+    --chart-4: 12 90% 61%;
+    --chart-5: 262 83% 68%;
+  }
+
+  .dark {
+    --background: 224 39% 8%;
+    --foreground: 213 31% 91%;
+    --card: 224 27% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 27% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 209 94% 68%;
+    --primary-foreground: 224 39% 8%;
+    --secondary: 223 21% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 21% 16%;
+    --muted-foreground: 217 13% 66%;
+    --accent: 172 61% 54%;
+    --accent-foreground: 224 39% 8%;
+    --destructive: 0 72% 59%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 18% 21%;
+    --input: 222 18% 21%;
+    --ring: 209 94% 68%;
+    --gain: 149 67% 48%;
+    --loss: 0 84% 66%;
+    --warning: 38 92% 58%;
+    --spotlight: 209 94% 68%;
+    --surface: 223 28% 10%;
+    --surface-elevated: 222 26% 14%;
+    --surface-quiet: 223 21% 17%;
+    --chart-1: 209 94% 68%;
+    --chart-2: 149 67% 48%;
+    --chart-3: 38 92% 58%;
+    --chart-4: 12 90% 64%;
+    --chart-5: 262 83% 71%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background-image: radial-gradient(circle at top left, rgba(96, 165, 250, 0.08), transparent 20%),
+      radial-gradient(circle at right top, rgba(52, 211, 153, 0.08), transparent 18%);
+  }
+}
+
+@layer components {
+  .app-grid {
+    @apply grid gap-6 xl:grid-cols-[1.2fr_0.8fr];
+  }
+
+  .section-label {
+    @apply text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground;
+  }
+
+  .glass-panel {
+    @apply border border-white/5 bg-surface/80 backdrop-blur;
+  }
+}
