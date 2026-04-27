@@ -10,13 +10,28 @@ import { ErrorPanel } from "@/components/layout/state-panel";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import type { ImportPreviewResult } from "@/domain/models";
 import { importService } from "@/domain/services/local-services";
 
 export function ImportScreen() {
-  const [preview, setPreview] = React.useState<ImportPreviewResult | null>(null);
+  const [preview, setPreview] = React.useState<ImportPreviewResult | null>(
+    null,
+  );
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
 
@@ -32,7 +47,11 @@ export function ImportScreen() {
       setError(null);
       toast.success(`Preview built for ${file.name}`);
     } catch (previewError) {
-      setError(previewError instanceof Error ? previewError.message : "Failed to preview import file.");
+      setError(
+        previewError instanceof Error
+          ? previewError.message
+          : "Failed to preview import file.",
+      );
     } finally {
       setLoading(false);
     }
@@ -46,9 +65,15 @@ export function ImportScreen() {
     try {
       setLoading(true);
       const result = await importService.commitPreview(preview);
-      toast.success(`Imported ${result.importedCount} rows into the local portfolio.`);
+      toast.success(
+        `Imported ${result.importedCount} rows into the local portfolio.`,
+      );
     } catch (commitError) {
-      setError(commitError instanceof Error ? commitError.message : "Failed to import rows.");
+      setError(
+        commitError instanceof Error
+          ? commitError.message
+          : "Failed to import rows.",
+      );
     } finally {
       setLoading(false);
     }
@@ -69,6 +94,9 @@ export function ImportScreen() {
               </a>
             </Button>
             <Button asChild variant="outline">
+              <Link href="/api/kite/login">Import from Kite(Zerodha)</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link href="/onboarding">Prefer manual entry?</Link>
             </Button>
           </>
@@ -85,7 +113,8 @@ export function ImportScreen() {
             <div>
               <p className="font-medium">Need a starting format?</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Download the sample template and align your import file to these headers before uploading.
+                Download the sample template and align your import file to these
+                headers before uploading.
               </p>
             </div>
             <Button asChild>
@@ -99,19 +128,27 @@ export function ImportScreen() {
             <Upload className="mb-3 h-8 w-8 text-primary" />
             <span className="font-medium">Choose `.csv` or `.xlsx` file</span>
             <span className="mt-2 text-sm text-muted-foreground">
-              Phase 1 auto-detects core columns and lets you preview normalization before commit.
+              Phase 1 auto-detects core columns and lets you preview
+              normalization before commit.
             </span>
             <input
               type="file"
               accept=".csv,.xlsx"
               className="hidden"
-              onChange={(event) => void handleFile(event.target.files?.[0] ?? null)}
+              onChange={(event) =>
+                void handleFile(event.target.files?.[0] ?? null)
+              }
             />
           </label>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-xl border border-border/70 bg-surface-quiet/60 p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Supported inputs</p>
-              <p className="mt-2 text-sm">Headers like asset name, quantity, cost, current price, currency, and account.</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                Supported inputs
+              </p>
+              <p className="mt-2 text-sm">
+                Headers like asset name, quantity, cost, current price,
+                currency, and account.
+              </p>
               <a
                 href="/downloads/phase-1-import-template.csv"
                 download
@@ -122,12 +159,22 @@ export function ImportScreen() {
               </a>
             </div>
             <div className="rounded-xl border border-border/70 bg-surface-quiet/60 p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Normalization target</p>
-              <p className="mt-2 text-sm">Imported rows become the same domain asset and holding entities used by manual onboarding.</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                Normalization target
+              </p>
+              <p className="mt-2 text-sm">
+                Imported rows become the same domain asset and holding entities
+                used by manual onboarding.
+              </p>
             </div>
             <div className="rounded-xl border border-border/70 bg-surface-quiet/60 p-4">
-              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Persistence</p>
-              <p className="mt-2 text-sm">Commits land in the local repository today and can move behind APIs later without rewriting screens.</p>
+              <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                Persistence
+              </p>
+              <p className="mt-2 text-sm">
+                Commits land in the local repository today and can move behind
+                APIs later without rewriting screens.
+              </p>
             </div>
           </div>
         </CardContent>
@@ -188,14 +235,22 @@ export function ImportScreen() {
                 <CardDescription>Auto-detected mapping</CardDescription>
                 <CardTitle>Column interpretation</CardTitle>
               </div>
-              <Button onClick={() => void handleCommit()} disabled={preview.validRowCount === 0 || loading}>
+              <Button
+                onClick={() => void handleCommit()}
+                disabled={preview.validRowCount === 0 || loading}
+              >
                 Commit valid rows
               </Button>
             </CardHeader>
             <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {Object.entries(preview.columnMapping).map(([field, header]) => (
-                <div key={field} className="rounded-xl border border-border/70 bg-surface-quiet/60 px-4 py-3">
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">{field}</p>
+                <div
+                  key={field}
+                  className="rounded-xl border border-border/70 bg-surface-quiet/60 px-4 py-3"
+                >
+                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                    {field}
+                  </p>
                   <p className="mt-2 font-medium">{header ?? "Not detected"}</p>
                 </div>
               ))}
@@ -225,17 +280,29 @@ export function ImportScreen() {
                       <TableCell>{row.rowNumber}</TableCell>
                       <TableCell>
                         <div>
-                          <p className="font-medium">{row.assetName || "Missing asset name"}</p>
-                          <p className="text-xs text-muted-foreground">{row.accountName ?? "Imported holdings"}</p>
+                          <p className="font-medium">
+                            {row.assetName || "Missing asset name"}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {row.accountName ?? "Imported holdings"}
+                          </p>
                         </div>
                       </TableCell>
                       <TableCell>{row.assetClass ?? "Unmapped"}</TableCell>
                       <TableCell>{row.quantity ?? "-"}</TableCell>
-                      <TableCell>{row.currentPrice ?? row.unitCost ?? "-"}</TableCell>
+                      <TableCell>
+                        {row.currentPrice ?? row.unitCost ?? "-"}
+                      </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-2">
-                          {row.errors.length > 0 ? <Badge variant="loss">{row.errors[0]}</Badge> : <Badge variant="gain">Ready</Badge>}
-                          {row.warnings[0] ? <Badge variant="warning">{row.warnings[0]}</Badge> : null}
+                          {row.errors.length > 0 ? (
+                            <Badge variant="loss">{row.errors[0]}</Badge>
+                          ) : (
+                            <Badge variant="gain">Ready</Badge>
+                          )}
+                          {row.warnings[0] ? (
+                            <Badge variant="warning">{row.warnings[0]}</Badge>
+                          ) : null}
                         </div>
                       </TableCell>
                     </TableRow>

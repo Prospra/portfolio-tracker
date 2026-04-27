@@ -7,3 +7,6 @@ dist
 coverage
 next-env.d.ts
 .vscode
+.env.local
+.env.dev
+.env.prod
